@@ -78,6 +78,36 @@ td.l2{padding-left:38px;color:#4e5968}
 .tl-name{font-size:15px;line-height:1.5}
 .tl-item.ms .tl-name{font-weight:800}
 .tl-name small{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--kb);color:var(--kt);vertical-align:1px}
+.k-nv{--k:#03c75a;--kb:#e6f9ee;--kt:#027a38}
+.ec-tl{margin-bottom:16px}
+.ec-tl .tl-name span{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:2px}
+.ec-tl{padding:0}
+.ec-zone{padding:6px 0 10px}
+.ec-zone.new{background:#f5f3ff;border-top:2px solid #6d5bd0;border-radius:0 0 14px 14px}
+.ec-zone-h{display:flex;align-items:center;gap:8px;padding:14px 22px 4px;font-size:13px;font-weight:800}
+.ec-zone-h em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px}
+.ec-zone.old .ec-zone-h{color:#4e5968}.ec-zone.old .ec-zone-h em{background:#eef0f3;color:#4e5968}
+.ec-zone.new .ec-zone-h{color:#4b3bb0}.ec-zone.new .ec-zone-h em{background:#6d5bd0;color:#fff}
+.ec-zone .tl-day{border-top:0;padding-top:8px}
+.ec-tl .tl-name small.own{background:#fff;border:1px solid #c9ced6;color:#333d4b}
+.ec-tl .tl-name small.own.ours{background:#191f28;border-color:#191f28;color:#fff}
+.ec-tl .tl-name small.own.both{background:#fff;border:1px dashed #6b7684;color:#333d4b}
+.ec-grid{display:grid;gap:16px}
+.ec-card{overflow:hidden}
+.ec-card .phase-h{background:var(--kb)}
+.ec-card th{text-align:left;font-size:12.5px;font-weight:700;color:var(--soft);padding:10px 18px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+.ec-card td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:#4e5968;width:120px}
+.ec-card td.g{white-space:nowrap;font-weight:600;width:200px}
+.ec-card tr.hl td{background:#fff8f0}
+.ec-card .sub{font-size:13px;color:var(--soft);padding:12px 18px;border-top:1px solid var(--line)}
+.tl-item{border-radius:10px;transition:opacity .2s}
+.tl-item.done{opacity:.42}
+.tl-item.done .tl-time:after{content:" ✓";color:#1f9d63}
+.tl-item.now{background:#fff1f2;box-shadow:inset 4px 0 0 var(--red)}
+.tl-item.now .tl-time:after{content:"진행 중";display:table;margin-top:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--red);color:#fff;vertical-align:1px}
+.now-line{position:relative;height:0;border-top:2px solid var(--red);margin:6px 22px 6px 150px}
+.now-line b{position:absolute;top:-11px;left:-128px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim{display:none;margin-top:10px;font-size:12px;font-weight:700;color:var(--red)}
 footer{font-size:12px;color:var(--soft);margin-top:28px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sig{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--soft);white-space:nowrap}
@@ -93,18 +123,29 @@ footer{font-size:12px;color:var(--soft);margin-top:28px}
 <div class="toprow"><div class="eyebrow">JAJU 제휴 연동</div><span class="sig" title="이 페이지는 임경수가 설계·작성·관리합니다"><i>KS</i><span>Crafted by <b>임경수</b></span></span></div>
 <h1>통합테스트 ~ 오픈 시나리오</h1>
 <div class="period">2026.11.16 (월) ~ 2027.01.15 (금) 오픈</div>
-<div class="legend"><span class="k-jaju"><i></i>자주몰/공통 일정</span><span class="k-aff"><i></i>제휴몰 일정</span><span class="td">┃ 오늘</span><span>◆ 하루 일정</span></div>
+<div class="legend" id="lg-main"><span class="k-jaju"><i></i>자주몰/공통 일정</span><span class="k-aff"><i></i>제휴몰 일정</span><span class="td">┃ 오늘</span><span>◆ 하루 일정</span></div><div class="legend" id="lg-ec" style="display:none"><span class="k-aff"><i></i>주문 연동</span><span class="k-nv"><i></i>네이버 배송</span><span>◆ 주요 전환 시점</span><span style="margin-left:8px;color:var(--soft)">담당:</span><span style="font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid #c9ced6">인픽스</span><span style="font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:#191f28;color:#fff">자주</span></div>
+<div class="sim" id="sim"></div>
 <nav class="tabs" role="tablist">
 <a href="#all" data-t="all">전체 일정</a>
 <a href="#phase" data-t="phase">단계별 일정</a>
 <a href="#open" data-t="open">전환·오픈 (1/14~15)</a>
+<a href="#ec" data-t="ec">EC모니터 운영 (인픽스)</a>
 </nav>
 </div></header>
 <main><div class="wrap">
 <section id="s-all"><h2>전체 일정</h2><div class="card gantt-scroll"><div class="gantt" id="gantt"></div></div><div class="hint">← 좌우로 스크롤할 수 있습니다 · 막대에 마우스를 올리면 기간이 보입니다</div></section>
 <section id="s-phase"><h2>단계별 일정</h2><div class="phases" id="phases"></div></section>
 <section id="s-open"><h2>전환·오픈 진행 순서</h2><div class="card tl" id="tl"></div><div class="note">1/15부터 예정 없는 반품은 모두 자주 WMS 재고로 입고됩니다.</div></section>
-<footer><div>일정 기준: Notion JAJU 작업 일정</div><div class="colophon"><span class="mk">◆</span><span>Designed &amp; maintained by <b>임경수</b></span><span class="dot">·</span><span>JAJU 제휴연동</span><span class="dot">·</span><span>최종 업데이트 2026.12.15</span></div></footer>
+<section id="s-ec" class="k-aff"><h2>EC모니터 운영 시나리오 (인픽스)</h2>
+<h2 style="font-size:16px;margin:0 0 10px">진행 순서</h2><div class="card tl ec-tl"><div class="ec-zone old"><div class="ec-zone-h"><em>기존</em>SI BO 연동 구간</div><div class="tl-day">1/14 (목)</div><div class="tl-item k-aff"><div class="tl-time">00:00 ~ 12:00</div><div class="tl-dot"></div><div class="tl-name">EC 정상 주문 연동<small class="own">인픽스</small><small>주문 연동</small><span>전체 제휴몰 12시 주문 건까지 SI BO로 정상 연동</span></div></div><div class="tl-item k-nv"><div class="tl-time">00:00 ~ 12:00</div><div class="tl-dot"></div><div class="tl-name">네이버 판매자 배송 유지<small class="own">인픽스</small><small>네이버 배송</small><span>기존 판매자 배송 방식으로 정상 운영</span></div></div><div class="tl-item k-aff ms"><div class="tl-time">12:00</div><div class="tl-dot ms"></div><div class="tl-name">EC 주문 연동 일시 중단<small class="own">인픽스</small><small>주문 연동</small><span>상품 판매는 정상 운영, EC → SI BO 주문 연동만 중단</span></div></div><div class="tl-item k-nv"><div class="tl-time">12:00</div><div class="tl-dot"></div><div class="tl-name">네이버 일반 배송 전환<small class="own">인픽스</small><small>네이버 배송</small><span>판매자 배송 일시 중단, 일반 배송 방식으로 전환</span></div></div><div class="tl-item k-aff"><div class="tl-time">13:00 ~ 14:00</div><div class="tl-dot"></div><div class="tl-name">SI BO 주문 연동 확인<small class="own">인픽스</small><small>주문 연동</small><span>12시까지 주문 건이 SI BO에 누락 없이 연동되었는지 확인</span></div></div></div><div class="ec-zone new"><div class="ec-zone-h"><em>신규</em>자주몰 연동 구간</div><div class="tl-day">1/15 (금)</div><div class="tl-item k-aff"><div class="tl-time">09:30 ~ 10:30</div><div class="tl-dot"></div><div class="tl-name">제휴몰 상품코드 재매칭<small class="own">인픽스</small><small>주문 연동</small><span>전체 제휴몰 상품코드를 변경된 자주몰 상품코드에 재매칭</span></div></div><div class="tl-item k-aff ms"><div class="tl-time">14:00</div><div class="tl-dot ms"></div><div class="tl-name">EC 주문 연동 재개<small class="own ours">자주</small><small>주문 연동</small><span>자주몰 EC 주문 수집 배치를 켜서 1/14 12시 이후 주문 건 전체 수집</span></div></div><div class="tl-item k-aff"><div class="tl-time">15:00</div><div class="tl-dot"></div><div class="tl-name">자주몰 BO 주문 연동 확인<small class="own">인픽스</small><small class="own ours">자주</small><small>주문 연동</small><span>1/14 12시 이후 주문 건이 자주몰 시스템에 누락 없이 연동되었는지 확인</span></div></div><div class="tl-item k-nv"><div class="tl-time">15:00 ~</div><div class="tl-dot"></div><div class="tl-name">네이버 판매자 배송 재개<small class="own">인픽스</small><small>네이버 배송</small><span>판매자 배송 방식으로 재전환하여 정상 운영</span></div></div></div></div><h2 style="font-size:16px;margin:24px 0 10px">반품·교환 처리 방안</h2>
+<div class="card ec-card"><div class="phase-h"><b>SI BO 연동 주문 건</b><span>1/14 12시 이전 주문</span></div>
+<table><thead><tr><th>구분</th><th>처리 절차</th></tr></thead><tbody>
+<tr><td class="g">반품</td><td>기존 SI BO에 연동된 주문 건은 기존과 동일하게 SI BO에서 반품 처리</td></tr>
+<tr><td class="g">교환</td><td>① 기존 SI BO에서 해당 주문 건 반품 처리<br>② 교환 상품 주문 건을 자주몰 시스템에 수기 업로드<br>③ 자주몰 시스템을 통해 교환 상품 출고 및 송장 번호 발급<br>④ 제휴몰에 발급된 송장 번호 입력 후 교환 처리 완료</td></tr>
+</tbody></table></div>
+<div class="note">출처: 인픽스 공유 일정 (2026.12.16). 용어는 이 페이지 기준으로 정리했습니다 — 신규 시스템은 ‘자주몰’, 기존 시스템은 ‘SI BO’.</div>
+</section>
+<footer><div>일정 기준: Notion JAJU 작업 일정</div><div class="colophon"><span class="mk">◆</span><span>Designed &amp; maintained by <b>임경수</b></span><span class="dot">·</span><span>JAJU 제휴연동</span><span class="dot">·</span><span>최종 업데이트 2026.12.17</span></div></footer>
 </div></main>
 <script>
 const DATA = {"start": "2026-11-16", "end": "2027-01-17", "items": [{"kind": "aff", "level": 0, "name": "제휴몰 통합 테스트", "start": "2026-11-16", "end": "2026-12-11"}, {"kind": "aff", "level": 1, "name": "통합 테스트", "start": "2026-11-16", "end": "2026-12-11"}, {"kind": "aff", "level": 2, "name": "내부 테스트", "start": "2026-11-16", "end": "2026-11-27"}, {"kind": "aff", "level": 2, "name": "추가 개발건 / 디버깅", "start": "2026-11-19", "end": "2026-12-11"}, {"kind": "aff", "level": 2, "name": "외부 테스트", "start": "2026-11-30", "end": "2026-12-11"}, {"kind": "jaju", "level": 0, "name": "자주몰 통합 테스트", "start": "2026-11-23", "end": "2027-01-08"}, {"kind": "jaju", "level": 1, "name": "PC Front 테스트", "start": "2026-11-24", "end": "2026-11-27"}, {"kind": "jaju", "level": 2, "name": "(2차) 데이터 이행", "start": "2026-11-24"}, {"kind": "jaju", "level": 1, "name": "Admin 세팅 테스트", "start": "2026-11-30", "end": "2026-12-04"}, {"kind": "jaju", "level": 1, "name": "Mobile Device 테스트", "start": "2026-12-07", "end": "2026-12-11"}, {"kind": "jaju", "level": 1, "name": "(3차) 데이터 이행", "start": "2026-12-15", "end": "2026-12-16"}, {"kind": "jaju", "level": 1, "name": "APP 테스트 (테스트 APP)", "start": "2026-12-15", "end": "2026-12-18"}, {"kind": "jaju", "level": 1, "name": "stg → 운영 전환 (NAS, 상품정보입력)", "start": "2026-12-21", "end": "2026-12-24"}, {"kind": "jaju", "level": 1, "name": "블라인드 테스트 & 디버깅", "start": "2026-12-28", "end": "2027-01-08"}, {"kind": "aff", "level": 0, "name": "제휴몰 오픈 준비", "start": "2026-12-15", "end": "2027-01-14"}, {"kind": "aff", "level": 1, "name": "운영 전환 → 상품 등록 → 개발기 복귀", "start": "2026-12-16"}, {"kind": "aff", "level": 1, "name": "주문 통합 테스트 (WMS·ERP 합동)", "start": "2026-12-17", "end": "2026-12-24"}, {"kind": "aff", "level": 1, "name": "전시 준비", "start": "2026-12-17", "end": "2027-01-14"}, {"kind": "jaju", "level": 0, "name": "자주몰 오픈 준비", "start": "2027-01-11", "end": "2027-01-14"}, {"kind": "jaju", "level": 1, "name": "오픈 준비", "start": "2027-01-11", "end": "2027-01-14"}, {"kind": "jaju", "level": 0, "name": "전환 작업 (1/14)", "start": "2027-01-14", "time": "16:00 ~ 22:00"}, {"kind": "jaju", "level": 1, "name": "주문 막음", "start": "2027-01-14", "time": "16:00"}, {"kind": "aff", "level": 1, "name": "제휴몰 판매 내림", "start": "2027-01-14", "time": "16:00"}, {"kind": "aff", "level": 1, "name": "신세계V 판매 내림", "start": "2027-01-14", "time": "17:00"}, {"kind": "jaju", "level": 1, "name": "물류 작업 (자주 WMS로 재고 마이그레이션)", "start": "2027-01-14", "time": "18:00 ~ 22:00"}, {"kind": "jaju", "level": 0, "name": "오픈 (1/15)", "start": "2027-01-15", "time": "10:00 ~ 14:00 오픈"}, {"kind": "jaju", "level": 1, "name": "데이터 이행", "start": "2027-01-15", "time": "00:00 ~ 07:00"}, {"kind": "jaju", "level": 1, "name": "ERP → BO", "start": "2027-01-15", "time": "07:00 ~ 08:00"}, {"kind": "aff", "level": 1, "name": "신세계V 상품 등록 (신규)", "start": "2027-01-15", "time": "08:00 ~ 09:00"}, {"kind": "jaju", "level": 1, "name": "상품 전시 준비", "start": "2027-01-15", "time": "08:00 ~ 10:00"}, {"kind": "jaju", "level": 1, "name": "자주몰 오픈", "start": "2027-01-15", "time": "10:00"}, {"kind": "aff", "level": 1, "name": "신세계V 오픈", "start": "2027-01-15", "time": "12:00"}, {"kind": "aff", "level": 1, "name": "신세계몰, EC모니터 오픈", "start": "2027-01-15", "time": "14:00"}], "phases": [["제휴몰 통합 테스트", 0, 5], ["자주몰 통합 테스트", 5, 14], ["제휴몰 오픈 준비", 14, 18], ["자주몰 오픈 준비", 18, 20], ["전환 작업 (1/14)", 20, 25], ["오픈 (1/15)", 25, 33]], "timeline": [{"day": "1/14 (목) 전환 작업", "time": "16:00", "name": "주문 막음", "kind": "jaju"}, {"time": "16:00", "name": "제휴몰 판매 내림", "kind": "aff"}, {"time": "17:00", "name": "신세계V 판매 내림", "kind": "aff"}, {"time": "18:00 ~ 22:00", "name": "물류 작업 (자주 WMS로 재고 마이그레이션)", "kind": "jaju"}, {"day": "1/15 (금) 오픈", "time": "00:00 ~ 07:00", "name": "데이터 이행", "kind": "jaju"}, {"time": "07:00 ~ 08:00", "name": "ERP → BO", "kind": "jaju"}, {"time": "08:00 ~ 09:00", "name": "신세계V 상품 등록 (신규)", "kind": "aff"}, {"time": "08:00 ~ 10:00", "name": "상품 전시 준비", "kind": "jaju"}, {"time": "10:00", "name": "자주몰 오픈", "kind": "jaju", "ms": true}, {"time": "12:00", "name": "신세계V 오픈", "kind": "aff", "ms": true}, {"time": "14:00", "name": "신세계몰, EC모니터 오픈", "kind": "aff", "ms": true}]};
@@ -149,12 +190,56 @@ const range=it=>(it.end&&it.end!==it.start)?fmt(it.start)+' ~ '+fmt(it.end):fmt(
 (function tl(){
   document.getElementById('tl').innerHTML=DATA.timeline.map(it=>(it.day?'<div class="tl-day">'+esc(it.day)+'</div>':'')+'<div class="tl-item '+KIND[it.kind].cls+(it.ms?' ms':'')+'"><div class="tl-time">'+esc(it.time)+'</div><div class="tl-dot'+(it.ms?' ms':'')+'"></div><div class="tl-name">'+esc(it.name)+'<small>'+KIND[it.kind].label+'</small></div></div>').join('');
 })();
+
+const SIM=(()=>{const q=new URLSearchParams(location.search).get('now');if(!q)return null;const t=new Date(q);return isNaN(t)?null:t;})();
+const nowT=()=>SIM?new Date(SIM.getTime()+(Date.now()-LOADED)):new Date();
+const LOADED=Date.now();
+if(SIM){const el=document.getElementById('sim');el.style.display='block';el.textContent='미리보기 모드 — '+SIM.toLocaleString('ko-KR')+' 기준으로 표시 중';}
+function parseTL(box){
+  const out=[];let day=null;
+  box.querySelectorAll('.tl-day, .tl-item').forEach(el=>{
+    if(el.classList.contains('tl-day')){const m=el.textContent.match(/(\d{1,2})\/(\d{1,2})/);if(m){const mo=+m[1];day=new Date(mo===1?2027:2026,mo-1,+m[2]);}return;}
+    if(!day)return;
+    const tx=el.querySelector('.tl-time').textContent;const ms=[...tx.matchAll(/(\d{1,2}):(\d{2})/g)];if(!ms.length)return;
+    const at=m=>new Date(day.getFullYear(),day.getMonth(),day.getDate(),+m[1],+m[2]);
+    const it={el,start:at(ms[0]),end:null};
+    if(tx.includes('~')&&ms[1]){it.end=at(ms[1]);if(it.end<=it.start)it.end=new Date(it.end.getTime()+DAY);}
+    out.push(it);
+  });
+  out.forEach((it,i)=>{if(!it.end){const nx=out.slice(i+1).find(o=>o.start>it.start);it.end=nx?nx.start:new Date(it.start.getTime()+3600000);}});
+  return out;
+}
+const TLS=[...document.querySelectorAll('#tl, .ec-tl')].map(box=>({box,items:parseTL(box)}));
+function live(){
+  const n=nowT();
+  TLS.forEach(({box,items})=>{
+    box.querySelectorAll('.now-line').forEach(x=>x.remove());
+    items.forEach(it=>{it.el.classList.toggle('done',n>=it.end);it.el.classList.toggle('now',n>=it.start&&n<it.end);});
+    if(!items.length)return;
+    const first=items[0].start,last=items.reduce((a,b)=>b.end>a?b.end:a,items[0].end);
+    if(n<first||n>=last)return;
+    const line=document.createElement('div');line.className='now-line';
+    line.innerHTML='<b>지금 '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+'</b>';
+    const cur=items.filter(it=>n>=it.start&&n<it.end);
+    const prev=items.filter(it=>it.start<=n);
+    const anchor=cur.length?cur[cur.length-1]:prev[prev.length-1];
+    if(anchor)anchor.el.after(line);
+  });
+}
+function focusNow(key){
+  const sec=document.getElementById('s-'+key);if(!sec)return;
+  const t=sec.querySelector('.tl-item.now')||sec.querySelector('.now-line');
+  if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'center'}),150);
+}
+live();setInterval(live,60000);
+window.addEventListener('hashchange',()=>focusNow((location.hash||'#all').slice(1)));
 function show(){
-  const k=(location.hash||'#all').slice(1);const key=['all','phase','open'].includes(k)?k:'all';
+  const k=(location.hash||'#all').slice(1);const key=['all','phase','open','ec'].includes(k)?k:'all';
+  document.getElementById('lg-main').style.display=key==='ec'?'none':'';document.getElementById('lg-ec').style.display=key==='ec'?'':'none';
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+key));
   document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.dataset.t===key;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);});
 }
-window.addEventListener('hashchange',show);show();
+window.addEventListener('hashchange',show);show();focusNow((location.hash||'#all').slice(1));
 </script>
 </body>
 </html>
